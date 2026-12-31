@@ -174,7 +174,7 @@
     <dependency>
       <groupId>com.microsoft.sqlserver</groupId>
       <artifactId>mssql-jdbc</artifactId>
-      <version>12.4.0.jre8</version>
+      <version>13.6.3.jre8</version>
       <scope>test</scope>
     </dependency>
     <dependency>
