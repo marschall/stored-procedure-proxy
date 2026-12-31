@@ -1,7 +1,6 @@
 package com.github.marschall.storedprocedureproxy;
 
-import static org.hamcrest.MatcherAssert.assertThat;
-import static org.hamcrest.Matchers.hasSize;
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
@@ -30,7 +29,7 @@ public class H2IT extends AbstractDataSourceTest {
     if (JavaVersionSupport.isJava9OrLater()) {
       List<IdName> names = this.procedures(parameterRegistration)
               .simpleResultSet();
-      assertThat(names, hasSize(2));
+      assertThat(names).hasSize(2);
       IdName name = names.get(0);
       assertEquals(0L, name.getId());
       assertEquals("Hello", name.getName());

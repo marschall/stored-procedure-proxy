@@ -16,7 +16,7 @@ import com.github.marschall.storedprocedureproxy.procedures.Db2Procedures;
 @Transactional
 @ContextConfiguration(classes = Db2Configuration.class)
 @Sql(scripts = "classpath:sql/db2_procedures.sql", config = @SqlConfig(separator = "/"))
-public class Db2Test extends AbstractDataSourceTest {
+public class Db2IT extends AbstractDataSourceTest {
 
   private Db2Procedures procedures(ParameterRegistration parameterRegistration) {
     return ProcedureCallerFactory.of(Db2Procedures.class, this.getDataSource())

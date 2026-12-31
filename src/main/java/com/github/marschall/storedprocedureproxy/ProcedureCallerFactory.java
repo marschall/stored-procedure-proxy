@@ -531,7 +531,7 @@ public final class ProcedureCallerFactory<T> {
       this.arrayResultExtractorFactory = arrayResultExtractorFactory;
       this.callInfoCache = new HashMap<>();
       this.cacheLock = new ReentrantReadWriteLock();
-      this.defaultMethodSupport = DefaultMethodSupportFactory.newInstance(interfaceDeclaration);
+      this.defaultMethodSupport = InvocationHandler::invokeDefault;
     }
 
     @Override

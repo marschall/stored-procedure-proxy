@@ -15,7 +15,7 @@ import com.github.marschall.storedprocedureproxy.procedures.MariaDBProcedures;
 @ContextConfiguration(classes = MariaDBConfiguration.class)
 @Sql("classpath:sql/mariadb_procedures.sql")
 @DisabledOnTravis
-public class MariaDBTest extends AbstractDataSourceTest {
+public class MariaDBIT extends AbstractDataSourceTest {
 
   private MariaDBProcedures procedures(ParameterRegistration parameterRegistration) {
     return ProcedureCallerFactory.of(MariaDBProcedures.class, this.getDataSource())

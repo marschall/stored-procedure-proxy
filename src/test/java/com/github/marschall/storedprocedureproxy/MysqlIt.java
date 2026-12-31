@@ -14,7 +14,7 @@ import com.github.marschall.storedprocedureproxy.procedures.MysqlProcedures;
 
 @Sql("classpath:sql/mysql_procedures.sql")
 @ContextConfiguration(classes = MysqlConfiguration.class)
-public class MysqlTest extends AbstractDataSourceTest {
+public class MysqlIt extends AbstractDataSourceTest {
 
   private MysqlProcedures procedures(ParameterRegistration parameterRegistration) {
     return ProcedureCallerFactory.of(MysqlProcedures.class, this.getDataSource())

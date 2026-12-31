@@ -22,7 +22,7 @@ import com.github.marschall.storedprocedureproxy.procedures.OracleProcedures;
 @Transactional
 @ContextConfiguration(classes = OracleConfiguration.class)
 @Sql(scripts = "classpath:sql/oracle_procedures.sql", config = @SqlConfig(separator = "/"))
-public class OracleTest extends AbstractDataSourceTest {
+public class OracleIT extends AbstractDataSourceTest {
 
   private OracleProcedures procedures(ParameterRegistration parameterRegistration) {
     return ProcedureCallerFactory.of(OracleProcedures.class, this.getDataSource())

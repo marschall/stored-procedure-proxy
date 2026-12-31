@@ -1,7 +1,6 @@
 package com.github.marschall.storedprocedureproxy;
 
-import static org.hamcrest.MatcherAssert.assertThat;
-import static org.hamcrest.Matchers.hasSize;
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -66,7 +65,7 @@ public class H2Test extends AbstractDataSourceTest {
       return new IdName(id, i + "-" + name);
     });
 
-    assertThat(names, hasSize(2));
+    assertThat(names).hasSize(2);
 
     IdName name = names.get(0);
     assertEquals(0L, name.getId());
@@ -85,7 +84,7 @@ public class H2Test extends AbstractDataSourceTest {
       return new IdName(id, name);
     });
 
-    assertThat(names, hasSize(2));
+    assertThat(names).hasSize(2);
 
     IdName name = names.get(0);
     assertEquals(0L, name.getId());
@@ -111,7 +110,7 @@ public class H2Test extends AbstractDataSourceTest {
       return new IdName(id, name);
     });
 
-    assertThat(names, hasSize(2));
+    assertThat(names).hasSize(2);
 
     IdName name = names.get(0);
     assertEquals(0L, name.getId());

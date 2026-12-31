@@ -1,7 +1,6 @@
 package com.github.marschall.storedprocedureproxy;
 
-import static org.hamcrest.MatcherAssert.assertThat;
-import static org.hamcrest.Matchers.containsString;
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.mockito.ArgumentMatchers.anyString;
@@ -46,7 +45,7 @@ public class ObjectMethodsTest {
 
   @Test
   public void testToString() {
-    assertThat(this.procedures.toString(), containsString(SimpleProcedures.class.getName()));
+    assertThat(this.procedures.toString()).contains(SimpleProcedures.class.getName());
   }
 
   @Test

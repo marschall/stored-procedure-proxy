@@ -23,7 +23,7 @@ import com.github.marschall.storedprocedureproxy.procedures.PostgresProcedures;
 @Transactional
 @ContextConfiguration(classes = PostgresConfiguration.class)
 @Sql(scripts = "classpath:sql/postgres_procedures.sql", config = @SqlConfig(separator = "@"))
-public class PostgresTest extends AbstractDataSourceTest {
+public class PostgresIT extends AbstractDataSourceTest {
 
   private PostgresProcedures procedures(ParameterRegistration parameterRegistration) {
     return ProcedureCallerFactory.of(PostgresProcedures.class, this.getDataSource())
