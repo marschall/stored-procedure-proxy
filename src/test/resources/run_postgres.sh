@@ -4,5 +4,4 @@ docker run --name jdbc-postgres \
  -e 'POSTGRES_PASSWORD=Cent-Quick-Space-Bath-8' \
  -e POSTGRES_USER=$USER \
  -p 5432:5432 \
- --mount type=tmpfs,destination=/var/lib/postgresql/data \
- -d postgres:15.4-alpine
+ -d postgres:19.0

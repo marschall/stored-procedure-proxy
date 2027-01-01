@@ -13,7 +13,7 @@ import com.github.marschall.storedprocedureproxy.procedures.MssqlProcedures;
 
 @Sql("classpath:sql/mssql_procedures.sql")
 @ContextConfiguration(classes = MssqlConfiguration.class)
-@DisabledOnTravis
+@DisabledOnGitHubActions
 public class MssqlIT extends AbstractDataSourceTest {
 
   private MssqlProcedures procedures(ParameterRegistration parameterRegistration) {

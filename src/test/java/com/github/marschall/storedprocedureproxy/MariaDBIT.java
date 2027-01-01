@@ -14,7 +14,7 @@ import com.github.marschall.storedprocedureproxy.procedures.MariaDBProcedures;
 
 @ContextConfiguration(classes = MariaDBConfiguration.class)
 @Sql("classpath:sql/mariadb_procedures.sql")
-@DisabledOnTravis
+@DisabledOnGitHubActions
 public class MariaDBIT extends AbstractDataSourceTest {
 
   private MariaDBProcedures procedures(ParameterRegistration parameterRegistration) {

@@ -9,10 +9,10 @@ import org.junit.jupiter.api.extension.ConditionEvaluationResult;
 import org.junit.jupiter.api.extension.ExecutionCondition;
 import org.junit.jupiter.api.extension.ExtensionContext;
 
-public final class DisabledOnTravisCondition implements ExecutionCondition {
+public final class DisabledOnGitHubActionsCondition implements ExecutionCondition {
 
   private static final ConditionEvaluationResult NOT_ANNOTATED =
-          ConditionEvaluationResult.enabled("@DisabledOnTravis is not present");
+          ConditionEvaluationResult.enabled("@DisabledOnGitHubActions is not present");
 
   private static final ConditionEvaluationResult NOT_TRAVIS_CI =
           ConditionEvaluationResult.enabled("Not on TravisCI");
@@ -20,9 +20,9 @@ public final class DisabledOnTravisCondition implements ExecutionCondition {
   @Override
   public ConditionEvaluationResult evaluateExecutionCondition(ExtensionContext context) {
     Optional<AnnotatedElement> element = context.getElement();
-    Optional<DisabledOnTravis> disabled = findAnnotation(element, DisabledOnTravis.class);
+    Optional<DisabledOnGitHubActions> disabled = findAnnotation(element, DisabledOnGitHubActions.class);
     if (disabled.isPresent()) {
-      if (Travis.isTravis()) {
+      if (GitHubActions.isGitHubActions()) {
         String reason = element.get() + " is disabled on TravisCI";
         return ConditionEvaluationResult.disabled(reason);
       } else {

@@ -10,12 +10,12 @@ import java.lang.annotation.Target;
 import org.junit.jupiter.api.extension.ExtendWith;
 
 /**
- * Prevents a test from running on travis.
+ * Prevents a test from running on GitHub Actions.
  */
 @Documented
 @Retention(RUNTIME)
 @Target(TYPE)
-@ExtendWith(DisabledOnTravisCondition.class)
-public @interface DisabledOnTravis {
+@ExtendWith(DisabledOnGitHubActionsCondition.class)
+public @interface DisabledOnGitHubActions {
 
 }
