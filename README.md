@@ -40,7 +40,7 @@ The project has no runtime dependencies and is a single JAR weighting 100 kB.
 <dependency>
   <groupId>com.github.marschall</groupId>
   <artifactId>stored-procedure-proxy</artifactId>
-  <version>0.12.0</version>
+  <version>1.0.0</version>
 </dependency>
 ```
 
