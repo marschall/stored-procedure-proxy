@@ -4,9 +4,8 @@
 # -e 'ISC_PASSWORD=masterkey' \
 
 docker run --name jdbc-firebird \
- -e 'FIREBIRD_DATABASE=jdbc' \
  -e 'FIREBIRD_USER=jdbc' \
  -e 'FIREBIRD_PASSWORD=Cent-Quick-Space-Bath-8' \
+ -e 'FIREBIRD_DATABASE=jdbc.fdb' \
  -p 3050:3050 \
- --mount type=tmpfs,destination=/firebird/data \
- -d jacobalberty/firebird:v4.0.1
+ -d firebirdsql/firebird:5.0.5

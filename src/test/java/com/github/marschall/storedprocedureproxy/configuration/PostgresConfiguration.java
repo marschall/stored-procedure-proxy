@@ -1,6 +1,6 @@
 package com.github.marschall.storedprocedureproxy.configuration;
 
-import static com.github.marschall.storedprocedureproxy.Travis.isTravis;
+import static com.github.marschall.storedprocedureproxy.GitHubActions.isGitHubActions;
 
 import java.sql.SQLException;
 
@@ -25,12 +25,11 @@ public class PostgresConfiguration {
     }
     SingleConnectionDataSource dataSource = new SingleConnectionDataSource();
     dataSource.setSuppressClose(true);
-    String userName = System.getProperty("user.name");
+    String userName = isGitHubActions() ? "jdbc-postgres" : System.getProperty("user.name");
     // defaults from Postgres.app
     dataSource.setUrl("jdbc:postgresql:" + userName);
     dataSource.setUsername(userName);
-    String password = isTravis() ? "" : "Cent-Quick-Space-Bath-8";
-    dataSource.setPassword(password);
+    dataSource.setPassword("Cent-Quick-Space-Bath-8");
     return dataSource;
   }
 

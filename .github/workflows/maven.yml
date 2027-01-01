@@ -13,6 +13,22 @@ jobs:
   build:
     runs-on: ubuntu-latest
     name: Maven build
+    services:
+      postgres:
+        image: postgres
+        env:
+          POSTGRES_USER: 'jdbc-postgres'
+          POSTGRES_PASSWORD: 'Cent-Quick-Space-Bath-8'
+        ports:
+          - 5432:5432
+      mysql:
+        image: mysql
+        env:
+          MYSQL_USER: 'jdbc-mysql'
+          MYSQL_PASSWORD: 'jdbc-mysql'
+          MYSQL_DATABASE: 'jdbc-mysql'
+        ports:
+          - 3306:3306
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
     - name: Set up JDKs
@@ -21,8 +37,8 @@ jobs:
         distribution: 'zulu'
         java-version: 17
         cache: maven
-    - name: Maven test
-      run: mvn --batch-mode --no-transfer-progress test
+    - name: Maven verify
+      run: mvn --batch-mode --no-transfer-progress verify
   # Separate job because permissions can only be set per job, not per matrix entry or step.
   dependency-submission:
     name: Submit dependency snapshot

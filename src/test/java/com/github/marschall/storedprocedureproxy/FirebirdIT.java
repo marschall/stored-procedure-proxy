@@ -15,8 +15,8 @@ import com.github.marschall.storedprocedureproxy.procedures.FirebirdProcedures;
 
 @ContextConfiguration(classes = FirebirdConfiguration.class)
 @Sql(scripts = "classpath:sql/firebird_procedures.sql", config = @SqlConfig(separator = "^"))
-@DisabledOnTravis
-public class FirebirdIt extends AbstractDataSourceTest {
+@DisabledOnGitHubActions
+public class FirebirdIT extends AbstractDataSourceTest {
 
   private FirebirdProcedures procedures(ParameterRegistration parameterRegistration) {
     return ProcedureCallerFactory.of(FirebirdProcedures.class, this.getDataSource())
